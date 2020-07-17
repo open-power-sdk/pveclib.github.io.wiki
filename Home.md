@@ -15,33 +15,34 @@ Obviously many useful operations can be constructed from existing PowerISA opera
 
 So the goal of this project is to provide well crafted implementations of useful vector and large number operations.
 
-    Provide equivalent functions across versions of the PowerISA. This includes some of the most useful vector instructions added to POWER9 (PowerISA 3.0B). Many of these operations can be implemented as inline function in a few vector instructions on earlier PowerISA versions.
-    Provide equivalent functions across versions of the compiler. For example built-ins provided in later versions of the compiler can be implemented as inline functions with inline asm in earlier compiler versions.
-    Provide complete arithmetic operations across supported C types. For example multiply modulo and even/odd for char, short, int, long, and __int128. Another example inline versions for POSIX floating-point classification (isinf, isnan, isfininte, ...) functions across float, double, and __float128.
-    Provide complete extended arithmetic (carry / extend / multiple high) operations across supported C types. For example add / subtract with carry and extend for int, long, and __int128.
-    Provide higher order functions not provided directly by the PowerISA. For example vector SIMD implementation for ASCII __isalpha, etc. As another example full __int128 implementations of Count Leading Zeros, Population Count, Shift left/right immediate, and integer divide (or multiplicative inverse).
-    Such implementations should be small enough to inline and allow the compiler opportunity to apply common optimization techniques.
+* Provide equivalent functions across versions of the PowerISA. This includes some of the most useful vector instructions added to POWER9 (PowerISA 3.0B). Many of these operations can be implemented as inline function in a few vector instructions on earlier PowerISA versions.
+* Provide equivalent functions across versions of the compiler. For example built-ins provided in later versions of the compiler can be implemented as inline functions with inline asm in earlier compiler versions.
+* Provide complete arithmetic operations across supported C types. For example multiply modulo and even/odd for char, short, int, long, and __int128. Another example inline versions for POSIX floating-point classification (isinf, isnan, isfininte, ...) functions across float, double, and __float128.
+* Provide complete extended arithmetic (carry / extend / multiple high) operations across supported C types. For example add / subtract with carry and extend for int, long, and __int128.
+* Provide higher order functions not provided directly by the PowerISA. For example vector SIMD implementation for ASCII __isalpha, etc. As another example full __int128 implementations of Count Leading Zeros, Population Count, Shift left/right immediate, and integer divide (or multiplicative inverse).
+* Such implementations should be small enough to inline and allow the compiler opportunity to apply common optimization techniques.
+
 
 Current status
 
 Tagged v1.0.3 for release. This version is included as package in Fedora 31.
 
-    Operations Implemented: 386
-    POWER9 Specific cases: 112
-    POWER8 Specific cases: 112
-    GCC version specific cases: 59
-    Endian Specific cases: 87
+* Operations Implemented: 386
+* POWER9 Specific cases:  112
+* POWER8 Specific cases:  112
+* GCC version specific cases:    59
+* Endian Specific cases:   87
 
-Includes updates for vector BCD arithmetic and conversions. Also vector quadword divide/modulo by 1031 and 1032.
+Includes updates for vector BCD arithmetic and conversions. Also vector quadword divide/modulo by 10<SUP>31</SUP> and 10<SUP>32</SUP>.
 
 Development continues for v1.0.4.
 
-  - Operations Implemented: 414
-  - POWER9 Specific cases: 114
-  - POWER8 Specific cases: 116
-  - GCC version specific cases: 59
-  - Endian Specific cases: 130
+* Operations Implemented: 414
+* POWER9 Specific cases:  114
+* POWER8 Specific cases:  116
+* GCC version specific cases:    59
+* Endian Specific cases:   130
 
-This version adds run-time libraries for large order multiplies (512x512, 1024x1024, and 2048x2048) with interfaces defined in vec_int512_ppc.h. These library support static linkage to platform specific implementations using platform suffixes (ie vec_mul2048x4048_PWR9) and dynamic linkage with IFUNC platform binding (simply vec_mul2048x4048).
+This version adds run-time libraries for large order multiplies (512x512, 1024x1024, and 2048x2048) with interfaces defined in[vec_int512_ppc.h](https://munroesj52.github.io/vec__int512__ppc_8h.html). These library support static linkage to platform specific implementations using platform suffixes (ie vec_mul2048x4048_PWR9) and dynamic linkage with IFUNC platform binding (simply vec_mul2048x4048).
 
 The active documentation can be found here: [POWER Vector Library Manual](https://munroesj52.github.io/) and [POWER Vector Library Manual PDF](https://github.com/open-power-sdk/pveclib.github.io/blob/master/pveclib.pdf) This is the home of the official 1.0.4 release.
